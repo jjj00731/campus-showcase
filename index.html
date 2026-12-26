@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园风采</title>
+<style>
+/* 全局重置 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+  color: #333333;
+  background-color: #f7f9fc;
+  line-height: 1.7;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+
+/* 固定宽度内容区 */
+.container { width: 1000px; margin: 0 auto; }
+
+/* 顶部导航 */
+.site-header {
+  background-color: #1f4e79;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 50;
+}
+.header-inner {
+  width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+}
+.logo-box { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.logo-box img {
+  width: 46px; height: 46px; object-fit: contain;
+  background-color: #ffffff; border-radius: 50%; padding: 2px;
+}
+.logo-text { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+.main-nav { margin-left: auto; }
+.main-nav ul { display: flex; gap: 6px; }
+.main-nav a {
+  display: block; padding: 9px 16px; border-radius: 6px; font-size: 16px;
+  transition: background-color 0.25s, color 0.25s;
+}
+.main-nav a:hover,
+.main-nav a.active { background-color: #ffd166; color: #1f4e79; }
+
+/* 站内搜索框 */
+.site-search {
+  display: flex; align-items: center; flex: 0 0 auto;
+  background-color: #ffffff; border-radius: 22px;
+  padding: 3px 3px 3px 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.site-search input {
+  width: 148px; border: none; outline: none; background: transparent;
+  font-size: 14px; font-family: inherit; color: #333333;
+}
+.site-search input::placeholder { color: #8fa3b8; }
+.site-search button {
+  width: 34px; height: 34px; border: none; border-radius: 50%;
+  background-color: #ffd166; color: #1f4e79; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color 0.25s;
+}
+.site-search button:hover { background-color: #ffc93c; }
+.site-search svg { width: 17px; height: 17px; }
+
+/* 横幅轮播 */
+.banner {
+  position: relative; width: 100%; height: 380px; overflow: hidden;
+  background-color: #d9e5f2;
+}
+.banner-list { position: relative; width: 100%; height: 100%; }
+.banner-item { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.banner-item.active { opacity: 1; }
+.banner-item img { width: 100%; height: 100%; object-fit: cover; }
+.banner-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 55px 30px 24px;
+  color: #ffffff; font-size: 21px; font-weight: bold;
+  letter-spacing: 1px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0));
+}
+.banner-dots {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 2;
+}
+.banner-dot {
+  width: 10px; height: 10px; border: none; border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55); cursor: pointer;
+}
+.banner-dot.active { background-color: #ffd166; }
+
+/* 通用内容区块 */
+.page-main { padding: 40px 0 60px; }
+.section { margin-bottom: 40px; }
+.section-title {
+  font-size: 24px; color: #1f4e79; margin-bottom: 20px;
+  padding-left: 14px; border-left: 5px solid #ffd166;
+}
+h1.section-title { font-size: 26px; }
+.section-text { font-size: 16px; text-indent: 2em; margin-bottom: 14px; }
+.card {
+  background-color: #ffffff; border-radius: 10px; padding: 28px;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+}
+
+/* 首页校园图片 */
+.campus-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.campus-card {
+  background-color: #ffffff; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+}
+.campus-card img {
+  width: 100%; height: 200px; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.campus-card:hover img { transform: scale(1.04); }
+.campus-card p { padding: 14px; font-size: 15px; text-align: center; }
+
+/* 关于页 */
+.about-block { margin-bottom: 28px; }
+.about-block:last-child { margin-bottom: 0; }
+.about-block h3 { font-size: 19px; color: #1f4e79; margin-bottom: 12px; }
+.department-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.department-item {
+  background-color: #eef5fc; border-left: 4px solid #1f4e79;
+  border-radius: 6px; padding: 14px 16px; font-size: 15px;
+}
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feature-item {
+  background-color: #ffffff; border-top: 4px solid #ffd166;
+  border-radius: 8px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.feature-item h4 { color: #1f4e79; margin-bottom: 10px; font-size: 17px; }
+.feature-item p { font-size: 15px; }
+
+/* 活动页 */
+.activity-list { display: flex; flex-direction: column; gap: 28px; }
+.activity-item {
+  display: flex; gap: 24px; background-color: #ffffff;
+  border-radius: 10px; padding: 22px;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+}
+.activity-item:nth-child(even) { flex-direction: row-reverse; }
+.activity-image { flex: 0 0 340px; overflow: hidden; border-radius: 8px; }
+.activity-image img {
+  width: 100%; height: 220px; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.activity-item:hover .activity-image img { transform: scale(1.04); }
+.activity-info { flex: 1; }
+.activity-date {
+  display: inline-block; background-color: #1f4e79; color: #ffffff;
+  padding: 4px 12px; border-radius: 20px; font-size: 14px; margin-bottom: 12px;
+}
+.activity-info h3 { font-size: 20px; color: #1f4e79; margin-bottom: 12px; }
+.activity-info p { font-size: 15px; }
+
+/* 联系页 */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.contact-info li { padding: 14px 0; border-bottom: 1px solid #e5eaf1; font-size: 16px; }
+.contact-info li:last-child { border-bottom: none; }
+.contact-info strong { color: #1f4e79; margin-right: 8px; }
+.message-form {
+  background-color: #ffffff; border-radius: 10px; padding: 28px;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+}
+.form-item { margin-bottom: 18px; }
+.form-item label {
+  display: block; font-size: 15px; font-weight: bold;
+  margin-bottom: 8px; color: #1f4e79;
+}
+.form-item input,
+.form-item textarea {
+  width: 100%; border: 1px solid #c9d4e2; border-radius: 6px;
+  padding: 11px 12px; font-size: 15px; font-family: inherit; outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.form-item input:focus,
+.form-item textarea:focus {
+  border-color: #1f4e79; box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.12);
+}
+.form-item textarea { height: 130px; resize: vertical; }
+.submit-btn {
+  border: none; background-color: #1f4e79; color: #ffffff;
+  padding: 12px 30px; border-radius: 6px; font-size: 16px; cursor: pointer;
+  transition: background-color 0.25s;
+}
+.submit-btn:hover { background-color: #163a5a; }
+.form-tip { margin-top: 14px; color: #666666; font-size: 14px; }
+
+/* 搜索页 */
+.search-head { margin-bottom: 26px; }
+.search-summary { font-size: 15px; color: #5a6b7d; margin-top: -6px; }
+.search-summary strong { color: #1f4e79; }
+.hot-words {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 18px; font-size: 14px; color: #6b7c8f;
+}
+.hot-word {
+  border: 1px solid #c9d4e2; background-color: #ffffff; color: #1f4e79;
+  padding: 6px 14px; border-radius: 20px; font-size: 14px;
+  font-family: inherit; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.hot-word:hover { background-color: #1f4e79; color: #ffffff; border-color: #1f4e79; }
+.search-results { display: flex; flex-direction: column; gap: 16px; }
+.result-item {
+  display: flex; gap: 18px; align-items: flex-start;
+  background-color: #ffffff; border-radius: 10px; padding: 16px;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.result-item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31, 78, 121, 0.14); }
+.result-thumb {
+  flex: 0 0 152px; width: 152px; height: 100px;
+  object-fit: cover; border-radius: 8px; background-color: #e9eff7;
+}
+.result-body { flex: 1; min-width: 0; }
+.result-page {
+  display: inline-block; font-size: 12px; color: #1f4e79;
+  background-color: #eef5fc; border-radius: 12px;
+  padding: 2px 10px; margin-bottom: 8px;
+}
+.result-title { font-size: 17px; color: #1f4e79; margin-bottom: 6px; }
+.result-snippet { font-size: 14px; color: #5a6b7d; line-height: 1.65; }
+.result-snippet mark { background-color: #ffe9a8; color: #8a5a00; padding: 0 2px; border-radius: 3px; }
+.result-title mark { background-color: #ffe9a8; color: #8a5a00; padding: 0 2px; border-radius: 3px; }
+.empty-state {
+  background-color: #ffffff; border-radius: 10px; padding: 46px 28px;
+  text-align: center; color: #6b7c8f; font-size: 15px;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+}
+.empty-state strong { display: block; font-size: 17px; color: #1f4e79; margin-bottom: 8px; }
+
+/* 定位高亮 */
+.flash { animation: flashRing 1.7s ease; }
+@keyframes flashRing {
+  0% { box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.95); }
+  70% { box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.55); }
+  100% { box-shadow: 0 0 0 3px rgba(255, 209, 102, 0); }
+}
+
+/* 页脚 */
+.site-footer {
+  background-color: #163a5a; color: #dce7f3;
+  padding: 28px 0; text-align: center; font-size: 14px;
+}
+
+/* 返回顶部 */
+.back-top {
+  position: fixed; right: 30px; bottom: 35px;
+  width: 48px; height: 48px; border: none; border-radius: 50%;
+  background-color: #1f4e79; color: #ffffff; font-size: 20px; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  z-index: 100; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-top:hover { background-color: #ffd166; color: #1f4e79; }
+
+/* 单页视图切换 */
+.view { display: none; }
+.view.active { display: block; }
+
+/* 小屏适配 */
+@media (max-width: 1020px) {
+  .container, .header-inner { width: 92%; }
+  .campus-gallery, .feature-grid, .contact-grid { grid-template-columns: 1fr; }
+  .department-list { grid-template-columns: 1fr; }
+  .activity-item,
+  .activity-item:nth-child(even) { flex-direction: column; }
+  .activity-image { flex: none; }
+  .banner { height: 280px; }
+}
+@media (max-width: 900px) {
+  .header-inner { flex-wrap: wrap; row-gap: 10px; padding: 12px 0; }
+  .main-nav { margin-left: 0; }
+  .main-nav ul { flex-wrap: wrap; gap: 4px; }
+  .main-nav a { padding: 7px 12px; font-size: 15px; }
+  .site-search { width: 100%; }
+  .site-search input { flex: 1; width: auto; }
+}
+@media (max-width: 640px) {
+  .logo-text { font-size: 19px; }
+  .card, .message-form { padding: 20px; }
+  .section-title { font-size: 21px; }
+  h1.section-title { font-size: 22px; }
+  .banner { height: 210px; }
+  .banner-caption { font-size: 16px; padding: 40px 18px 16px; }
+  .activity-image img { height: 180px; }
+  .result-item { flex-direction: column; gap: 10px; }
+  .result-thumb { width: 100%; flex: none; height: 150px; }
+  .back-top { right: 16px; bottom: 20px; width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo-box" href="#/home">
+      <img src="assets/logo.png" alt="校园风采网站 Logo">
+      <span class="logo-text">校园风采</span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#/home" data-route="/home">首页</a></li>
+        <li><a href="#/about" data-route="/about">学校概况</a></li>
+        <li><a href="#/activity" data-route="/activity">校园活动</a></li>
+        <li><a href="#/contact" data-route="/contact">联系我们</a></li>
+      </ul>
+    </nav>
+
+    <form class="site-search" id="site-search-form" role="search">
+      <input type="search" id="site-search-input" placeholder="搜索校园资讯…" aria-label="站内搜索" autocomplete="off">
+      <button type="submit" aria-label="开始搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <line x1="16" y1="16" x2="21" y2="21"></line>
+        </svg>
+      </button>
+    </form>
+  </div>
+</header>
+
+<main>
+<!-- ===== 视图：首页 ===== -->
+<div class="page-main view" id="view-home">
+  <section class="banner" aria-label="校园图片轮播">
+    <div class="banner-list">
+      <div class="banner-item active">
+        <img src="assets/campus_aerial.jpg" alt="校园教学楼与运动场全景">
+        <div class="banner-caption">书香校园，青春飞扬</div>
+      </div>
+      <div class="banner-item">
+        <img src="assets/track.jpg" alt="校园塑胶跑道与运动场地">
+        <div class="banner-caption">阳光运动，健康成长</div>
+      </div>
+      <div class="banner-item">
+        <img src="assets/library_hall.jpg" alt="校园图书馆阅览大厅">
+        <div class="banner-caption">勤学善思，知行合一</div>
+      </div>
+    </div>
+    <div class="banner-dots">
+      <button class="banner-dot active" type="button" aria-label="切换到第一张图片"></button>
+      <button class="banner-dot" type="button" aria-label="切换到第二张图片"></button>
+      <button class="banner-dot" type="button" aria-label="切换到第三张图片"></button>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section">
+      <h1 class="section-title">校园简介</h1>
+      <div class="card" id="home-intro">
+        <p class="section-text">
+          学校坚持立德树人的根本任务，以培养具有创新精神、实践能力和社会责任感的高素质人才为目标。校园环境优美，教学设施完善，师资队伍结构合理，为学生提供了良好的学习、生活和成长空间。
+        </p>
+        <p class="section-text">
+          学校重视专业建设、实践教学和校园文化建设，通过课堂学习、技能训练、社团活动、志愿服务和社会实践等多种形式，帮助学生在知识学习、能力培养和品格塑造等方面全面发展。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">校园风光</h2>
+      <div class="campus-gallery">
+        <article class="campus-card" id="campus-1">
+          <img src="assets/teaching_building.jpg" alt="校园教学主楼外观">
+          <p>整洁明亮的教学主楼</p>
+        </article>
+        <article class="campus-card" id="campus-2">
+          <img src="assets/tree_road.jpg" alt="绿树成荫的校园道路">
+          <p>绿树成荫的校园道路</p>
+        </article>
+        <article class="campus-card" id="campus-3">
+          <img src="assets/library_read.jpg" alt="图书馆内安静舒适的阅读区">
+          <p>安静舒适的阅读空间</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== 视图：学校概况 ===== -->
+<div class="page-main view" id="view-about">
+  <div class="container">
+    <section class="section">
+      <h1 class="section-title">学校概况</h1>
+
+      <div class="card">
+        <div class="about-block" id="about-history">
+          <h3>办学历史</h3>
+          <p class="section-text">
+            学校自创办以来，始终坚持面向社会、服务发展的办学方向，经过长期建设与发展，逐步形成了较为完善的人才培养体系。学校在专业建设、课程改革、实践教学和校园文化建设等方面不断探索，为社会培养了一批具有良好职业素养和实践能力的毕业生。
+          </p>
+          <p class="section-text">
+            多年来，学校始终重视师德建设和教学质量提升，积极推进产教融合、校企合作和工学结合，使学生能够在真实工作场景中锻炼技能、积累经验。
+          </p>
+        </div>
+
+        <div class="about-block" id="about-departments">
+          <h3>院系设置</h3>
+          <p class="section-text">
+            学校根据区域经济发展和行业人才需求设置相关专业，形成了多学科协调发展的专业格局。各院系围绕人才培养目标，不断优化课程体系和实训条件。
+          </p>
+          <div class="department-list">
+            <div class="department-item" id="dept-info">信息工程系：培养计算机应用、网络技术和数字媒体等方向的技术技能人才。</div>
+            <div class="department-item" id="dept-econ">经济管理系：培养会计、电子商务、市场营销和现代物流等方向的应用型人才。</div>
+            <div class="department-item" id="dept-mech">机电工程系：培养机电设备维护、工业自动化和智能制造等方向的技术人才。</div>
+            <div class="department-item" id="dept-art">艺术设计系：培养视觉传达、环境设计和数字创意等方向的设计人才。</div>
+          </div>
+        </div>
+
+        <div class="about-block" id="about-features">
+          <h3>办学特色</h3>
+          <div class="feature-grid">
+            <article class="feature-item" id="feat-1">
+              <h4>重视实践教学</h4>
+              <p>通过实训室、校内实训基地和企业实习等方式，让学生在真实任务中掌握专业技能。</p>
+            </article>
+            <article class="feature-item" id="feat-2">
+              <h4>推进产教融合</h4>
+              <p>与企业共同制定人才培养方案、开发课程和建设实训项目，使教学内容更贴近岗位需求。</p>
+            </article>
+            <article class="feature-item" id="feat-3">
+              <h4>注重全面发展</h4>
+              <p>在专业学习之外，通过社团活动、志愿服务、文体竞赛和社会实践提升学生综合素养。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== 视图：校园活动 ===== -->
+<div class="page-main view" id="view-activity">
+  <div class="container">
+    <section class="section">
+      <h1 class="section-title">校园活动</h1>
+
+      <div class="activity-list">
+        <article class="activity-item" id="act-1">
+          <div class="activity-image">
+            <img src="assets/sports_meet.jpg" alt="校园运动会接力赛现场">
+          </div>
+          <div class="activity-info">
+            <span class="activity-date">2026 年 3 月 18 日</span>
+            <h3>春季校园运动会</h3>
+            <p>
+              春季运动会设置了田径、接力赛、跳远和趣味运动等项目。同学们积极报名、团结协作，在赛场上展现出顽强拼搏、超越自我的精神风貌。运动会不仅增强了班级凝聚力，也丰富了学生的课余生活。
+            </p>
+          </div>
+        </article>
+
+        <article class="activity-item" id="act-2">
+          <div class="activity-image">
+            <img src="assets/skills_contest.jpg" alt="学生专业技能大赛机房比赛现场">
+          </div>
+          <div class="activity-info">
+            <span class="activity-date">2026 年 5 月 12 日</span>
+            <h3>专业技能展示大赛</h3>
+            <p>
+              专业技能大赛围绕计算机应用、电子商务、机电维修和艺术设计等方向展开。参赛学生通过作品展示、现场操作和答辩交流，检验专业学习成果。活动为学生提供了展示技能、交流经验和提升实践能力的平台。
+            </p>
+          </div>
+        </article>
+
+        <article class="activity-item" id="act-3">
+          <div class="activity-image">
+            <img src="assets/arts_festival.jpg" alt="校园文化艺术节舞台演出">
+          </div>
+          <div class="activity-info">
+            <span class="activity-date">2026 年 6 月 20 日</span>
+            <h3>校园文化艺术节</h3>
+            <p>
+              校园文化艺术节包含歌唱、舞蹈、朗诵、话剧和摄影展等多种形式。学生通过舞台表演和作品创作表达青春理想，展现了积极向上、多才多艺的校园文化氛围。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== 视图：联系我们 ===== -->
+<div class="page-main view" id="view-contact">
+  <div class="container">
+    <section class="section">
+      <h1 class="section-title">联系我们</h1>
+
+      <div class="contact-grid">
+        <div class="card" id="contact-info">
+          <h2 class="section-title">联系方式</h2>
+          <ul class="contact-info">
+            <li><strong>学校地址：</strong>明远职业技术学院 科教园区博雅路 88 号</li>
+            <li><strong>联系电话：</strong>400-800-1234（招生咨询）</li>
+            <li><strong>电子邮箱：</strong>info@mingyuan.edu.cn</li>
+            <li><strong>办公时间：</strong>周一至周五 8:30—17:30</li>
+          </ul>
+        </div>
+
+        <form class="message-form" id="contact-form" novalidate>
+          <h2 class="section-title">留言表单</h2>
+
+          <div class="form-item">
+            <label for="guest-name">姓名</label>
+            <input type="text" id="guest-name" placeholder="请输入姓名" required>
+          </div>
+
+          <div class="form-item">
+            <label for="guest-message">留言</label>
+            <textarea id="guest-message" placeholder="请输入留言内容" required></textarea>
+          </div>
+
+          <button class="submit-btn" type="submit">提交留言</button>
+          <p class="form-tip">说明：当前页面为静态演示，提交后只进行前端校验，不会真正保存到服务器。</p>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== 视图：搜索结果 ===== -->
+<div class="page-main view" id="view-search">
+  <div class="container">
+    <section class="section">
+      <div class="search-head">
+        <h1 class="section-title">站内搜索</h1>
+        <p class="search-summary" id="search-summary">输入关键词，搜索校园简介、院系设置、校园活动与联系方式。</p>
+        <div class="hot-words" id="hot-words">
+          <span>热门搜索：</span>
+          <button class="hot-word" type="button" data-word="图书馆">图书馆</button>
+          <button class="hot-word" type="button" data-word="运动会">运动会</button>
+          <button class="hot-word" type="button" data-word="技能大赛">技能大赛</button>
+          <button class="hot-word" type="button" data-word="院系">院系</button>
+          <button class="hot-word" type="button" data-word="实践教学">实践教学</button>
+          <button class="hot-word" type="button" data-word="联系方式">联系方式</button>
+        </div>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Copyright © 2026 校园风采展示网站 版权所有</p>
+  </div>
+</footer>
+
+<button class="back-top" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 图片（搜索结果缩略图用） ---------- */
+  var THUMBS = {
+    campus:  "assets/campus_aerial.jpg",
+    track:   "assets/track.jpg",
+    libHall: "assets/library_hall.jpg",
+    libRead: "assets/library_read.jpg",
+    teach:   "assets/teaching_building.jpg",
+    tree:    "assets/tree_road.jpg",
+    sports:  "assets/sports_meet.jpg",
+    skills:  "assets/skills_contest.jpg",
+    arts:    "assets/arts_festival.jpg",
+    logo:    "assets/logo.png"
+  };
+
+  /* ---------- 搜索索引：正文在页面加载后从对应区块读取 ---------- */
+  var ENTRIES = [
+    { page: "/home", name: "首页", target: "home-intro", thumb: "campus", title: "校园简介",
+      kw: "学校 校园 简介 办学 立德树人 人才培养 专业建设 实践教学 校园文化 高素质人才" },
+    { page: "/home", name: "首页", target: "campus-1", thumb: "teach", title: "校园风光 · 整洁明亮的教学主楼",
+      kw: "校园风光 教学楼 教学主楼 教室 建筑 校园环境 图片" },
+    { page: "/home", name: "首页", target: "campus-2", thumb: "tree", title: "校园风光 · 绿树成荫的校园道路",
+      kw: "校园风光 林荫道 绿树 梧桐 校园道路 绿化 环境 图片" },
+    { page: "/home", name: "首页", target: "campus-3", thumb: "libRead", title: "校园风光 · 安静舒适的阅读空间",
+      kw: "校园风光 图书馆 阅览室 自习 书架 阅读 学习空间 安静 图片" },
+    { page: "/about", name: "学校概况", target: "about-history", thumb: "campus", title: "办学历史",
+      kw: "办学历史 创办 沿革 发展 产教融合 校企合作 工学结合 师德 教学质量" },
+    { page: "/about", name: "学校概况", target: "about-departments", thumb: "libHall", title: "院系设置",
+      kw: "院系 系部 专业 课程 实训 学科 人才培养方案" },
+    { page: "/about", name: "学校概况", target: "dept-info", thumb: "skills", title: "信息工程系",
+      kw: "计算机应用 网络技术 数字媒体 信息技术 机房 信息工程" },
+    { page: "/about", name: "学校概况", target: "dept-econ", thumb: "libHall", title: "经济管理系",
+      kw: "会计 电子商务 电商 市场营销 现代物流 经济管理" },
+    { page: "/about", name: "学校概况", target: "dept-mech", thumb: "campus", title: "机电工程系",
+      kw: "机电 设备维护 工业自动化 智能制造 机械 机电工程" },
+    { page: "/about", name: "学校概况", target: "dept-art", thumb: "arts", title: "艺术设计系",
+      kw: "艺术设计 视觉传达 环境设计 数字创意 设计" },
+    { page: "/about", name: "学校概况", target: "about-features", thumb: "tree", title: "办学特色",
+      kw: "办学特色 优势 亮点 特色" },
+    { page: "/about", name: "学校概况", target: "feat-1", thumb: "skills", title: "重视实践教学",
+      kw: "实践教学 实训室 实训基地 企业实习 技能训练" },
+    { page: "/about", name: "学校概况", target: "feat-2", thumb: "teach", title: "推进产教融合",
+      kw: "产教融合 校企合作 课程开发 岗位需求 人才培养方案" },
+    { page: "/about", name: "学校概况", target: "feat-3", thumb: "libRead", title: "注重全面发展",
+      kw: "全面发展 社团活动 志愿服务 文体竞赛 社会实践 综合素养" },
+    { page: "/activity", name: "校园活动", target: "act-1", thumb: "sports", title: "春季校园运动会",
+      kw: "运动会 田径 接力赛 跳远 趣味运动 体育 比赛 3月18日 2026" },
+    { page: "/activity", name: "校园活动", target: "act-2", thumb: "skills", title: "专业技能展示大赛",
+      kw: "技能大赛 专业技能 作品展示 答辩 计算机 电子商务 机电维修 艺术设计 5月12日 2026" },
+    { page: "/activity", name: "校园活动", target: "act-3", thumb: "arts", title: "校园文化艺术节",
+      kw: "文化艺术节 文艺汇演 歌唱 舞蹈 朗诵 话剧 摄影展 演出 舞台 6月20日 2026" },
+    { page: "/contact", name: "联系我们", target: "contact-info", thumb: "teach", title: "联系方式",
+      kw: "联系方式 地址 电话 邮箱 办公时间 招生 咨询 联系" },
+    { page: "/contact", name: "联系我们", target: "contact-form", thumb: "libHall", title: "在线留言表单",
+      kw: "留言 表单 在线留言 反馈 建议 提交" }
+  ];
+
+  var ROUTES = {
+    "/home": { view: "view-home", title: "校园风采 - 首页" },
+    "/about": { view: "view-about", title: "学校概况 - 校园风采" },
+    "/activity": { view: "view-activity", title: "校园活动 - 校园风采" },
+    "/contact": { view: "view-contact", title: "联系我们 - 校园风采" },
+    "/search": { view: "view-search", title: "站内搜索 - 校园风采" }
+  };
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-route]"));
+  var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
+  var searchInput = document.getElementById("site-search-input");
+  var searchForm = document.getElementById("site-search-form");
+  var resultsBox = document.getElementById("search-results");
+  var summaryBox = document.getElementById("search-summary");
+  var hotWords = document.getElementById("hot-words");
+  var DEFAULT_SUMMARY = summaryBox.innerHTML;
+
+  var currentRoute = null;
+  var pendingTarget = null;
+  var index = null;
+
+  /* ---------- 工具函数 ---------- */
+  function normalize(str) {
+    return (str || "").replace(/\s+/g, " ").trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function escapeReg(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function cleanBody(body, title) {
+    var t = body.replace(/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日\s*/, "");
+    if (title && t.indexOf(title) === 0) { t = t.slice(title.length).trim(); }
+    return t || body;
+  }
+
+  function buildIndex() {
+    if (index) { return index; }
+    index = ENTRIES.map(function (e) {
+      var el = document.getElementById(e.target);
+      var body = el ? cleanBody(normalize(el.textContent), e.title) : "";
+      var kw = normalize(e.kw || "");
+      return {
+        page: e.page,
+        name: e.name,
+        target: e.target,
+        thumb: THUMBS[e.thumb] || THUMBS.logo,
+        title: e.title,
+        body: body,
+        kw: kw,
+        text: (body + " " + kw).trim()
+      };
+    });
+    return index;
+  }
+
+  /* ---------- 哈希路由 ---------- */
+  function parseHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    var qi = raw.indexOf("?");
+    var path = qi >= 0 ? raw.slice(0, qi) : raw;
+    var qs = qi >= 0 ? raw.slice(qi + 1) : "";
+    var params = {};
+    qs.split("&").forEach(function (pair) {
+      if (!pair) { return; }
+      var kv = pair.split("=");
+      params[decodeURIComponent(kv[0])] = decodeURIComponent(kv.slice(1).join("=") || "");
+    });
+    if (!path) { path = "/home"; }
+    if (path.charAt(0) !== "/") { path = "/" + path; }
+    path = path.replace(/\/+$/, "") || "/home";
+    if (!ROUTES[path]) { path = "/home"; }
+    return { path: path, params: params };
+  }
+
+  function renderView(path) {
+    var conf = ROUTES[path];
+    views.forEach(function (v) {
+      v.classList.toggle("active", v.id === conf.view);
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle("active", link.getAttribute("data-route") === path);
+    });
+  }
+
+  function flashTarget(id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    window.setTimeout(function () { el.classList.remove("flash"); }, 1800);
+  }
+
+  function onRouteChange() {
+    var r = parseHash();
+    var changed = r.path !== currentRoute;
+    renderView(r.path);
+    currentRoute = r.path;
+
+    if (r.path === "/search") {
+      var q = r.params.q || "";
+      searchInput.value = q;
+      document.title = q ? "搜索：" + q + " - 校园风采" : ROUTES["/search"].title;
+      renderSearch(q);
+    } else {
+      document.title = ROUTES[r.path].title;
+    }
+
+    if (window.__banner) {
+      if (r.path === "/home") { window.__banner.start(); } else { window.__banner.stop(); }
+    }
+
+    if (pendingTarget) {
+      var target = pendingTarget;
+      pendingTarget = null;
+      window.setTimeout(function () { flashTarget(target); }, 60);
+    } else if (changed) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }
+
+  function navigate(route, target, params) {
+    pendingTarget = target || null;
+    var hash = "#" + route;
+    if (params) {
+      var parts = [];
+      Object.keys(params).forEach(function (k) {
+        parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+      });
+      if (parts.length) { hash += "?" + parts.join("&"); }
+    }
+    if (location.hash === hash) {
+      onRouteChange();
+    } else {
+      location.hash = hash;
+    }
+  }
+
+  /* ---------- 搜索结果渲染 ---------- */
+  function findSnippet(text, terms, length) {
+    var hay = text.toLowerCase();
+    var idx = -1;
+    var hit = "";
+    for (var i = 0; i < terms.length; i++) {
+      var p = hay.indexOf(terms[i]);
+      if (p >= 0 && (idx < 0 || p < idx)) { idx = p; hit = terms[i]; }
+    }
+    if (idx < 0) { return text.slice(0, length); }
+
+    var start = Math.max(0, idx - 24);
+    var sentStart = text.lastIndexOf("。", idx - 1);
+    if (sentStart >= 0 && idx - sentStart <= 46) { start = sentStart + 1; }
+    var end = Math.min(text.length, Math.max(idx + hit.length + 60, start + length));
+    var body = text.slice(start, end);
+    return (start > 0 ? "…" : "") + body + (end < text.length ? "…" : "");
+  }
+
+  function snippetSource(item) {
+    return item.body || item.kw;
+  }
+
+  function highlight(str, terms) {
+    var html = escapeHtml(str);
+    if (!terms.length) { return html; }
+    var re = new RegExp("(" + terms.map(escapeReg).join("|") + ")", "gi");
+    try {
+      return html.replace(re, "<mark>$1</mark>");
+    } catch (err) {
+      return html;
+    }
+  }
+
+  function countHits(text, terms) {
+    var hay = text.toLowerCase();
+    var total = 0;
+    terms.forEach(function (t) {
+      var pos = 0;
+      while ((pos = hay.indexOf(t, pos)) >= 0) { total++; pos += t.length; }
+    });
+    return total;
+  }
+
+  function renderSearch(q) {
+    var query = normalize(q);
+    resultsBox.innerHTML = "";
+
+    if (!query) {
+      summaryBox.innerHTML = DEFAULT_SUMMARY;
+      hotWords.style.display = "";
+      var tip = document.createElement("div");
+      tip.className = "empty-state";
+      tip.innerHTML = "<strong>还没有关键词</strong>试试上方热门搜索，或在搜索框输入“图书馆”“运动会”等词。";
+      resultsBox.appendChild(tip);
+      return;
+    }
+
+    hotWords.style.display = "none";
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var data = buildIndex();
+    var hits = [];
+
+    data.forEach(function (item) {
+      var hay = (item.title + " " + item.text).toLowerCase();
+      var ok = terms.every(function (t) { return hay.indexOf(t) >= 0; });
+      if (!ok) { return; }
+      var score = countHits(item.body, terms) * 2 + countHits(item.kw, terms);
+      if (item.title.toLowerCase().indexOf(terms[0]) >= 0) { score += 6; }
+      item.score = score;
+      hits.push(item);
+    });
+
+    hits.sort(function (a, b) { return b.score - a.score; });
+
+    summaryBox.innerHTML = hits.length
+      ? "共找到 <strong>" + hits.length + "</strong> 条与“<strong>" + escapeHtml(query) + "</strong>”相关的内容，点击可跳转到对应位置。"
+      : "没有找到与“<strong>" + escapeHtml(query) + "</strong>”相关的内容。";
+
+    if (!hits.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = "<strong>没有匹配结果</strong>换个关键词试试，例如“校园”“图书馆”“技能大赛”“联系我们”。";
+      resultsBox.appendChild(empty);
+      return;
+    }
+
+    hits.forEach(function (item) {
+      var a = document.createElement("a");
+      a.className = "result-item";
+      a.href = "#" + item.page;
+      a.setAttribute("data-target", item.target);
+      a.innerHTML =
+        '<img class="result-thumb" src="' + item.thumb + '" alt="' + escapeHtml(item.title) + '">' +
+        '<div class="result-body">' +
+          '<span class="result-page">' + escapeHtml(item.name) + '</span>' +
+          '<h3 class="result-title">' + highlight(item.title, terms) + '</h3>' +
+          '<p class="result-snippet">' + highlight(findSnippet(snippetSource(item), terms, 110), terms) + '</p>' +
+        '</div>';
+      a.addEventListener("click", function (event) {
+        event.preventDefault();
+        navigate(item.page, item.target);
+      });
+      resultsBox.appendChild(a);
+    });
+  }
+
+  /* ---------- 横幅轮播 ---------- */
+  function initBanner() {
+    var banner = document.querySelector(".banner");
+    if (!banner) { return null; }
+
+    var items = banner.querySelectorAll(".banner-item");
+    var dots = banner.querySelectorAll(".banner-dot");
+    var currentIndex = 0;
+    var timer = null;
+
+    function showSlide(index) {
+      items.forEach(function (item, i) { item.classList.toggle("active", i === index); });
+      dots.forEach(function (dot, i) { dot.classList.toggle("active", i === index); });
+      currentIndex = index;
+    }
+
+    function nextSlide() { showSlide((currentIndex + 1) % items.length); }
+    function start() { if (timer) { return; } timer = setInterval(nextSlide, 3000); }
+    function stop() { clearInterval(timer); timer = null; }
+
+    dots.forEach(function (dot, index) {
+      dot.addEventListener("click", function () { stop(); showSlide(index); start(); });
+    });
+    banner.addEventListener("mouseenter", stop);
+    banner.addEventListener("mouseleave", start);
+
+    showSlide(0);
+    return { start: start, stop: stop };
+  }
+
+  /* ---------- 返回顶部 ---------- */
+  function initBackTop() {
+    var backTop = document.querySelector(".back-top");
+    if (!backTop) { return; }
+    window.addEventListener("scroll", function () {
+      backTop.classList.toggle("show", window.scrollY > 300);
+    });
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------- 留言表单 ---------- */
+  function initForm() {
+    var form = document.querySelector(".message-form");
+    if (!form) { return; }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var nameInput = form.querySelector("#guest-name");
+      var messageInput = form.querySelector("#guest-message");
+      var name = nameInput.value.trim();
+      var message = messageInput.value.trim();
+      if (name === "") { alert("请输入姓名。"); nameInput.focus(); return; }
+      if (message === "") { alert("请输入留言内容。"); messageInput.focus(); return; }
+      alert("留言提交成功！本页面为静态演示，实际保存留言需要后端接口。");
+      form.reset();
+    });
+  }
+
+  /* ---------- 搜索框与热门词 ---------- */
+  function initSearch() {
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var q = normalize(searchInput.value);
+      if (!q) { searchInput.focus(); return; }
+      navigate("/search", null, { q: q });
+    });
+
+    hotWords.addEventListener("click", function (event) {
+      var btn = event.target.closest ? event.target.closest(".hot-word") : null;
+      if (!btn) { return; }
+      navigate("/search", null, { q: btn.getAttribute("data-word") });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (event.key === "/" && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA)$/.test(tag)) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    window.__banner = initBanner();
+    initBackTop();
+    initForm();
+    initSearch();
+    buildIndex();
+    window.addEventListener("hashchange", onRouteChange);
+    onRouteChange();
+  });
+})();
+</script>
+</body>
+</html>
